@@ -26,7 +26,7 @@ It turns verified experience into original posts while protecting factual accura
 
 ## Installation
 
-The skill lives in `skills/linkedin-backend-ai-posting/` (entry point `SKILL.md`, supporting protocols in `references/`). Pick whichever method fits how you use Claude.
+This repository **is** the skill: the entry point `SKILL.md` sits at the root, with supporting protocols in `references/`. Pick whichever method fits how you use Claude.
 
 ### Option 1 — Claude Code plugin (recommended, one-time setup)
 
@@ -54,20 +54,18 @@ Copy the skill folder into `~/.claude/skills/`:
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/danishrehman7/linkedin-backend-ai-posting.git
 mkdir -p ~/.claude/skills
-cp -r linkedin-backend-ai-posting/skills/linkedin-backend-ai-posting ~/.claude/skills/
+git clone https://github.com/danishrehman7/linkedin-backend-ai-posting.git ~/.claude/skills/linkedin-backend-ai-posting
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/danishrehman7/linkedin-backend-ai-posting.git
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills"
-Copy-Item -Recurse linkedin-backend-ai-posting\skills\linkedin-backend-ai-posting "$env:USERPROFILE\.claude\skills\"
+git clone https://github.com/danishrehman7/linkedin-backend-ai-posting.git "$env:USERPROFILE\.claude\skills\linkedin-backend-ai-posting"
 ```
 
-No git? Download the repo ZIP from GitHub (**Code → Download ZIP**), extract it, and copy the `skills/linkedin-backend-ai-posting` folder to the same location. Keep the folder structure intact — `SKILL.md` must sit directly inside the `linkedin-backend-ai-posting` folder next to `references/`.
+No git? Download the repo ZIP from GitHub (**Code → Download ZIP**), extract it, rename the extracted folder to `linkedin-backend-ai-posting`, and move it into `~/.claude/skills/`. Keep the folder structure intact — `SKILL.md` must sit directly inside that folder next to `references/`.
 
 ### Option 3 — Claude Code project skill (shared with your team via git)
 
@@ -75,7 +73,7 @@ Copy the same folder into your repository at `.claude/skills/linkedin-backend-ai
 
 ```bash
 mkdir -p .claude/skills
-cp -r path/to/linkedin-backend-ai-posting/skills/linkedin-backend-ai-posting .claude/skills/
+cp -r path/to/linkedin-backend-ai-posting .claude/skills/linkedin-backend-ai-posting
 ```
 
 ### Option 4 — Claude apps (claude.ai web, desktop, mobile)
@@ -89,7 +87,7 @@ cp -r path/to/linkedin-backend-ai-posting/skills/linkedin-backend-ai-posting .cl
        └── references/
    ```
 
-   From this repo: zip the `skills/linkedin-backend-ai-posting` folder itself (not the whole repository, and not the loose files).
+   From this repo: zip the repository folder itself (named `linkedin-backend-ai-posting`), not the loose files. GitHub's **Code → Download ZIP** already produces this shape.
 
 2. In claude.ai, open **Settings → Capabilities → Skills** (also reachable via Settings → Customize) and upload the ZIP.
 3. Enable the skill. It then applies to your chats on web, desktop, and mobile.
@@ -133,20 +131,18 @@ For the best result, provide the audience, verified facts, your contribution, th
 
 ```text
 linkedin-backend-ai-posting/
+├── SKILL.md                 # Skill entry point
 ├── README.md
 ├── .claude-plugin/
 │   ├── plugin.json          # Claude Code plugin manifest
 │   └── marketplace.json     # Marketplace catalog for /plugin marketplace add
-└── skills/
-    └── linkedin-backend-ai-posting/
-        ├── SKILL.md         # Skill entry point
-        ├── agents/
-        │   └── openai.yaml  # Optional interface metadata for OpenAI-compatible tools
-        └── references/
-            ├── profile-and-content-pillars.md
-            ├── voice-and-structure.md
-            ├── linkedin-growth-protocol.md
-            └── quality-and-analytics.md
+├── agents/
+│   └── openai.yaml          # Optional interface metadata for OpenAI-compatible tools
+└── references/
+    ├── profile-and-content-pillars.md
+    ├── voice-and-structure.md
+    ├── linkedin-growth-protocol.md
+    └── quality-and-analytics.md
 ```
 
 ## Research basis

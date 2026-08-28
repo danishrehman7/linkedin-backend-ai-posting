@@ -9,6 +9,5 @@
   },
   "homepage": "https://github.com/danishrehman7/linkedin-backend-ai-posting",
   "repository": "https://github.com/danishrehman7/linkedin-backend-ai-posting",
-  "keywords": ["linkedin", "writing", "backend", "ai", "content", "skill"],
-  "skills": "./skills/"
+  "keywords": ["linkedin", "writing", "backend", "ai", "content", "skill"]
 }
