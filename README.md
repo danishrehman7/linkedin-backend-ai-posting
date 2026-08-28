@@ -1,6 +1,6 @@
 # LinkedIn Backend & AI Posting Skill
 
-An installable AI writing skill for credible LinkedIn content by backend, platform, cloud, software, and applied-AI professionals.
+An installable [Claude Agent Skill](https://code.claude.com/docs/en/skills) for credible LinkedIn content by backend, platform, cloud, software, and applied-AI professionals.
 
 It turns verified experience into original posts while protecting factual accuracy, confidentiality, and professional trust. It also includes current LinkedIn growth guidance, anti-engagement-bait rules, mobile formatting checks, and a simple analytics loop.
 
@@ -24,28 +24,107 @@ It turns verified experience into original posts while protecting factual accura
 - Engagement bait, automated comments, pods, and irrelevant media are blocked.
 - Reference creators inform the mechanics; their wording and stories are never copied.
 
-## Install
+## Installation
 
-Download or clone the repository and keep the full `linkedin-backend-ai-posting` folder intact. The entry point is `SKILL.md`; the files under `references/` provide the supporting protocols.
+The skill lives in `skills/linkedin-backend-ai-posting/` (entry point `SKILL.md`, supporting protocols in `references/`). Pick whichever method fits how you use Claude.
 
-Import or place the folder in the skills location supported by your AI tool. If the tool accepts a ZIP upload, upload the release ZIP without removing the internal folder structure.
+### Option 1 — Claude Code plugin (recommended, one-time setup)
 
-## Use
+Inside any Claude Code session, run:
 
-Invoke the skill as `$linkedin-backend-ai-posting` when explicit skill invocation is supported.
+```text
+/plugin marketplace add danishrehman7/linkedin-backend-ai-posting
+/plugin install linkedin-backend-ai-posting@danishrehman7
+```
+
+Or from your terminal:
+
+```bash
+claude plugin install linkedin-backend-ai-posting@danishrehman7 --scope user
+```
+
+(If the marketplace is not added yet, run the `/plugin marketplace add` step first inside Claude Code.)
+
+The skill is then available in every project, and plugin updates arrive when you run `/plugin marketplace update danishrehman7`.
+
+### Option 2 — Claude Code personal skill (available in all your projects)
+
+Copy the skill folder into `~/.claude/skills/`:
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/danishrehman7/linkedin-backend-ai-posting.git
+mkdir -p ~/.claude/skills
+cp -r linkedin-backend-ai-posting/skills/linkedin-backend-ai-posting ~/.claude/skills/
+```
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/danishrehman7/linkedin-backend-ai-posting.git
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills"
+Copy-Item -Recurse linkedin-backend-ai-posting\skills\linkedin-backend-ai-posting "$env:USERPROFILE\.claude\skills\"
+```
+
+No git? Download the repo ZIP from GitHub (**Code → Download ZIP**), extract it, and copy the `skills/linkedin-backend-ai-posting` folder to the same location. Keep the folder structure intact — `SKILL.md` must sit directly inside the `linkedin-backend-ai-posting` folder next to `references/`.
+
+### Option 3 — Claude Code project skill (shared with your team via git)
+
+Copy the same folder into your repository at `.claude/skills/linkedin-backend-ai-posting/` and commit it. Everyone who clones the project gets the skill automatically.
+
+```bash
+mkdir -p .claude/skills
+cp -r path/to/linkedin-backend-ai-posting/skills/linkedin-backend-ai-posting .claude/skills/
+```
+
+### Option 4 — Claude apps (claude.ai web, desktop, mobile)
+
+1. Create a ZIP where the skill folder is at the top level of the archive:
+
+   ```text
+   linkedin-backend-ai-posting.zip
+   └── linkedin-backend-ai-posting/
+       ├── SKILL.md
+       └── references/
+   ```
+
+   From this repo: zip the `skills/linkedin-backend-ai-posting` folder itself (not the whole repository, and not the loose files).
+
+2. In claude.ai, open **Settings → Capabilities → Skills** (also reachable via Settings → Customize) and upload the ZIP.
+3. Enable the skill. It then applies to your chats on web, desktop, and mobile.
+
+### Option 5 — Claude API / Agent SDK
+
+Custom skills can be uploaded through the Skills API (`POST /v1/skills`) and used with the code-execution container, and the Claude Agent SDK loads skills from a `skills/` directory in its workspace. See the [Agent Skills docs](https://docs.claude.com/en/docs/agents-and-tools/agent-skills) for current API details.
+
+### Verify the install (Claude Code)
+
+Run `/plugin list` (plugin install) or type `/linkedin` and check the skill appears in the slash-command suggestions. Repo authors can validate the plugin manifest with:
+
+```bash
+claude plugin validate .
+```
+
+## Usage
+
+Once installed, the skill activates in two ways:
+
+- **Automatically** — Claude reads the skill description and loads it whenever you ask for LinkedIn post help. Just write naturally: "Turn these incident notes into a LinkedIn post."
+- **Explicitly** — invoke it by name in Claude Code:
+
+```text
+/linkedin-backend-ai-posting turn these verified incident notes into a LinkedIn post for engineering managers
+```
 
 Example prompts:
 
 ```text
-Use $linkedin-backend-ai-posting to turn these verified incident notes into a LinkedIn post for engineering managers.
+Use the linkedin-backend-ai-posting skill to review this draft for factual integrity, clarity, mobile readability, and engagement bait.
 ```
 
 ```text
-Use $linkedin-backend-ai-posting to review this draft for factual integrity, clarity, mobile readability, and engagement bait.
-```
-
-```text
-Use $linkedin-backend-ai-posting to plan eight posts across my established backend skills and the AI topics I am currently learning.
+Use the linkedin-backend-ai-posting skill to plan eight posts across my established backend skills and the AI topics I am currently learning.
 ```
 
 For the best result, provide the audience, verified facts, your contribution, the outcome, any confidentiality limits, and the claim you do not want overstated.
@@ -54,15 +133,20 @@ For the best result, provide the audience, verified facts, your contribution, th
 
 ```text
 linkedin-backend-ai-posting/
-├── SKILL.md
 ├── README.md
-├── agents/
-│   └── openai.yaml
-└── references/
-    ├── profile-and-content-pillars.md
-    ├── voice-and-structure.md
-    ├── linkedin-growth-protocol.md
-    └── quality-and-analytics.md
+├── .claude-plugin/
+│   ├── plugin.json          # Claude Code plugin manifest
+│   └── marketplace.json     # Marketplace catalog for /plugin marketplace add
+└── skills/
+    └── linkedin-backend-ai-posting/
+        ├── SKILL.md         # Skill entry point
+        ├── agents/
+        │   └── openai.yaml  # Optional interface metadata for OpenAI-compatible tools
+        └── references/
+            ├── profile-and-content-pillars.md
+            ├── voice-and-structure.md
+            ├── linkedin-growth-protocol.md
+            └── quality-and-analytics.md
 ```
 
 ## Research basis

@@ -1,0 +1,14 @@
+{
+  "name": "linkedin-backend-ai-posting",
+  "displayName": "LinkedIn Backend & AI Posting",
+  "version": "1.0.0",
+  "description": "Create, rewrite, review, or plan factual LinkedIn posts for backend, platform, cloud, software, and applied-AI professionals.",
+  "author": {
+    "name": "Danish Rehman",
+    "url": "https://github.com/danishrehman7"
+  },
+  "homepage": "https://github.com/danishrehman7/linkedin-backend-ai-posting",
+  "repository": "https://github.com/danishrehman7/linkedin-backend-ai-posting",
+  "keywords": ["linkedin", "writing", "backend", "ai", "content", "skill"],
+  "skills": "./skills/"
+}

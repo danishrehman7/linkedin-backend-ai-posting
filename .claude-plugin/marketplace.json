@@ -1,0 +1,15 @@
+{
+  "name": "danishrehman7",
+  "description": "Skills by Danish Rehman — factual LinkedIn content creation for backend, cloud, and applied-AI engineers.",
+  "owner": {
+    "name": "Danish Rehman",
+    "url": "https://github.com/danishrehman7"
+  },
+  "plugins": [
+    {
+      "name": "linkedin-backend-ai-posting",
+      "source": ".",
+      "description": "Create, rewrite, review, or plan factual LinkedIn posts for backend, platform, cloud, software, and applied-AI professionals."
+    }
+  ]
+}
