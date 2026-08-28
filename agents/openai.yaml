@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backend & AI LinkedIn Posts"
+  short_description: "Draft factual, high-value engineering posts"
+  default_prompt: "Use $linkedin-backend-ai-posting to turn this verified engineering experience into a clear, credible LinkedIn post."
